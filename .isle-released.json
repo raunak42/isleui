@@ -100,6 +100,7 @@
     "store-returns",
     "mail-weekly",
     "state-offline",
-    "team-activity"
+    "team-activity",
+    "prefs-language"
   ]
 }

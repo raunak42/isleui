@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 100 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 101 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (9)
 - [AI](#ai) (7)
-- [Inside the app](#inside-the-app) (65)
+- [Inside the app](#inside-the-app) (66)
 - [For developers](#for-developers) (10)
 - [Marketing](#marketing) (9)
 
@@ -701,6 +701,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/prefs-appearance.json
 ```
 
 [Live page](https://isleui.vercel.app/components/prefs-appearance)
+
+### Language and region
+
+<a href="https://isleui.vercel.app/components/prefs-language"><img src="previews/prefs-language.webp" width="360" alt="Language and region"></a>
+
+Language and region chosen separately, with a real reminder from your notes written and formatted the way you will see it.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/prefs-language.json
+```
+
+[Live page](https://isleui.vercel.app/components/prefs-language)
 
 ### Authenticator setup
 
