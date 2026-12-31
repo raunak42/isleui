@@ -72,6 +72,7 @@
     "find-empty",
     "chart-layers",
     "sheet",
-    "input-format"
+    "input-format",
+    "club-events"
   ]
 }

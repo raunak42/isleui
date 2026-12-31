@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 72 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 73 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (9)
 - [AI](#ai) (5)
-- [Inside the app](#inside-the-app) (46)
+- [Inside the app](#inside-the-app) (47)
 - [For developers](#for-developers) (6)
 - [Marketing](#marketing) (6)
 
@@ -353,6 +353,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/chart-versus.json
 ```
 
 [Live page](https://isleui.vercel.app/components/chart-versus)
+
+### Who’s going
+
+<a href="https://isleui.vercel.app/components/club-events"><img src="previews/club-events.webp" width="360" alt="Who’s going"></a>
+
+Group events with the faces of who’s going and the names you know.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/club-events.json
+```
+
+[Live page](https://isleui.vercel.app/components/club-events)
 
 ### Why it moved
 
