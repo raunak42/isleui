@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 92 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 93 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (9)
 - [AI](#ai) (7)
-- [Inside the app](#inside-the-app) (59)
+- [Inside the app](#inside-the-app) (60)
 - [For developers](#for-developers) (8)
 - [Marketing](#marketing) (9)
 
@@ -845,6 +845,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/start-checklist.json
 ```
 
 [Live page](https://isleui.vercel.app/components/start-checklist)
+
+### Ghost chart
+
+<a href="https://isleui.vercel.app/components/start-empty-chart"><img src="previews/start-empty-chart.webp" width="360" alt="Ghost chart"></a>
+
+An empty chart that isn’t blank: a faint sample month sits under the way to fill it, and when you connect, your real days pour in from the left, washing the sample away as they go while the total counts up beside them.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/start-empty-chart.json
+```
+
+[Live page](https://isleui.vercel.app/components/start-empty-chart)
 
 ### Ghost list
 

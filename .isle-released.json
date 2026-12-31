@@ -92,6 +92,7 @@
     "ask-share",
     "chart-grid",
     "form-survey",
-    "part-contact"
+    "part-contact",
+    "start-empty-chart"
   ]
 }
