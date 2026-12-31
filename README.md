@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 85 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 86 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -45,7 +45,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 - [Everyday](#everyday) (9)
 - [AI](#ai) (6)
 - [Inside the app](#inside-the-app) (55)
-- [For developers](#for-developers) (7)
+- [For developers](#for-developers) (8)
 - [Marketing](#marketing) (8)
 
 ## Everyday
@@ -943,6 +943,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/mail-code.json
 ```
 
 [Live page](https://isleui.vercel.app/components/mail-code)
+
+### Trial ending email
+
+<a href="https://isleui.vercel.app/components/mail-trial"><img src="previews/mail-trial.webp" width="360" alt="Trial ending email"></a>
+
+A trial-ending email that answers “what if I do nothing?” before it asks for anything: what they keep, what stops, and the price said once.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/mail-trial.json
+```
+
+[Live page](https://isleui.vercel.app/components/mail-trial)
 
 ### Welcome email
 
