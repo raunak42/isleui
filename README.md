@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 89 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 90 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (9)
 - [AI](#ai) (7)
-- [Inside the app](#inside-the-app) (57)
+- [Inside the app](#inside-the-app) (58)
 - [For developers](#for-developers) (8)
 - [Marketing](#marketing) (8)
 
@@ -353,6 +353,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/bit-toggle.json
 ```
 
 [Live page](https://isleui.vercel.app/components/bit-toggle)
+
+### Twelve at once
+
+<a href="https://isleui.vercel.app/components/chart-grid"><img src="previews/chart-grid.webp" width="360" alt="Twelve at once"></a>
+
+Twelve sparklines that share one scale and one cursor.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/chart-grid.json
+```
+
+[Live page](https://isleui.vercel.app/components/chart-grid)
 
 ### Layer on the floor
 
