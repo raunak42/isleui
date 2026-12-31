@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 67 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 68 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -45,7 +45,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 - [Everyday](#everyday) (8)
 - [AI](#ai) (5)
 - [Inside the app](#inside-the-app) (43)
-- [For developers](#for-developers) (5)
+- [For developers](#for-developers) (6)
 - [Marketing](#marketing) (6)
 
 ## Everyday
@@ -787,6 +787,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/ops-install.json
 ```
 
 [Live page](https://isleui.vercel.app/components/ops-install)
+
+### Terminal run
+
+<a href="https://isleui.vercel.app/components/tiny-cli"><img src="previews/tiny-cli.webp" width="360" alt="Terminal run"></a>
+
+A command-line tool's deploy, shown finished and calm, that plays for real on Run again: the command types itself, steps tick with their timings lined up, progress bars creep by the eighth of a character and are replaced in place by their finished line, and it ends on a link you can open.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/tiny-cli.json
+```
+
+[Live page](https://isleui.vercel.app/components/tiny-cli)
 
 ## Marketing
 

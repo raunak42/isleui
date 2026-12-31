@@ -67,6 +67,7 @@
     "media-audio",
     "edge-announce",
     "state-toasts",
-    "people-card"
+    "people-card",
+    "tiny-cli"
   ]
 }
