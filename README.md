@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 64 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 65 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -46,7 +46,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 - [AI](#ai) (5)
 - [Inside the app](#inside-the-app) (41)
 - [For developers](#for-developers) (5)
-- [Marketing](#marketing) (5)
+- [Marketing](#marketing) (6)
 
 ## Everyday
 
@@ -765,6 +765,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/ops-install.json
 [Live page](https://isleui.vercel.app/components/ops-install)
 
 ## Marketing
+
+### Polite announcement
+
+<a href="https://isleui.vercel.app/components/edge-announce"><img src="previews/edge-announce.webp" width="360" alt="Polite announcement"></a>
+
+An announcement bar that gives the time in your own time zone, counts down when it’s close and leaves by itself once the event is over.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/edge-announce.json
+```
+
+[Live page](https://isleui.vercel.app/components/edge-announce)
 
 ### Gathering header
 
