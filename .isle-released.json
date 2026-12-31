@@ -66,6 +66,7 @@
     "safe-devices",
     "media-audio",
     "edge-announce",
-    "state-toasts"
+    "state-toasts",
+    "people-card"
   ]
 }
