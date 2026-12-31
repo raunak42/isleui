@@ -98,6 +98,7 @@
     "mail-invite",
     "media-video",
     "store-returns",
-    "mail-weekly"
+    "mail-weekly",
+    "state-offline"
   ]
 }
