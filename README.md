@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 78 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 79 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (9)
 - [AI](#ai) (6)
-- [Inside the app](#inside-the-app) (50)
+- [Inside the app](#inside-the-app) (51)
 - [For developers](#for-developers) (6)
 - [Marketing](#marketing) (7)
 
@@ -485,6 +485,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/media-audio.json
 ```
 
 [Live page](https://isleui.vercel.app/components/media-audio)
+
+### Setup done
+
+<a href="https://isleui.vercel.app/components/moment-onboarded"><img src="previews/moment-onboarded.webp" width="360" alt="Setup done"></a>
+
+The end of onboarding with one clear first move: each setup step is a quarter of a ring, finishing the last closes it as the gaps melt shut and a bead of light runs round once, then the checklist steps aside for three next things with the one we’d pick first raised.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/moment-onboarded.json
+```
+
+[Live page](https://isleui.vercel.app/components/moment-onboarded)
 
 ### Pages in words
 
