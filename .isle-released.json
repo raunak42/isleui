@@ -81,6 +81,7 @@
     "play-video",
     "moment-onboarded",
     "docs-toc",
-    "settings-notifications"
+    "settings-notifications",
+    "learn-quiz"
   ]
 }
