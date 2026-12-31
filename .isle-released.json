@@ -65,6 +65,7 @@
     "image-queue",
     "safe-devices",
     "media-audio",
-    "edge-announce"
+    "edge-announce",
+    "state-toasts"
   ]
 }
