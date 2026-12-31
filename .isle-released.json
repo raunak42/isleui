@@ -71,6 +71,7 @@
     "tiny-cli",
     "find-empty",
     "chart-layers",
-    "sheet"
+    "sheet",
+    "input-format"
   ]
 }
