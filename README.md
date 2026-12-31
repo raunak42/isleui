@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 70 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 71 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -42,7 +42,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 ## Components
 
-- [Everyday](#everyday) (8)
+- [Everyday](#everyday) (9)
 - [AI](#ai) (5)
 - [Inside the app](#inside-the-app) (45)
 - [For developers](#for-developers) (6)
@@ -109,6 +109,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/action-menu.json
 ```
 
 [Live page](https://isleui.vercel.app/components/action-menu)
+
+### Sheet
+
+<a href="https://isleui.vercel.app/components/sheet"><img src="previews/sheet.webp" width="360" alt="Sheet"></a>
+
+Follows your finger exactly, then lands where you were throwing it.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/sheet.json
+```
+
+[Live page](https://isleui.vercel.app/components/sheet)
 
 ### File drop
 

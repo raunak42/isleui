@@ -70,6 +70,7 @@
     "people-card",
     "tiny-cli",
     "find-empty",
-    "chart-layers"
+    "chart-layers",
+    "sheet"
   ]
 }
