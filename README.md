@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 76 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 77 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -43,7 +43,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 ## Components
 
 - [Everyday](#everyday) (9)
-- [AI](#ai) (5)
+- [AI](#ai) (6)
 - [Inside the app](#inside-the-app) (49)
 - [For developers](#for-developers) (6)
 - [Marketing](#marketing) (7)
@@ -207,6 +207,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/talk-clarify.json
 ```
 
 [Live page](https://isleui.vercel.app/components/talk-clarify)
+
+### Study starters
+
+<a href="https://isleui.vercel.app/components/talk-starters"><img src="previews/talk-starters.webp" width="360" alt="Study starters"></a>
+
+An empty chat whose starters are the actual things you were just doing: the line you highlighted, the quiz question you got wrong, the note you left last night.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/talk-starters.json
+```
+
+[Live page](https://isleui.vercel.app/components/talk-starters)
 
 ### Tool call cards
 
