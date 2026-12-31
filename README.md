@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 86 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 87 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (9)
 - [AI](#ai) (6)
-- [Inside the app](#inside-the-app) (55)
+- [Inside the app](#inside-the-app) (56)
 - [For developers](#for-developers) (8)
 - [Marketing](#marketing) (8)
 
@@ -317,6 +317,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/bit-segmented.json
 ```
 
 [Live page](https://isleui.vercel.app/components/bit-segmented)
+
+### Sliders with give
+
+<a href="https://isleui.vercel.app/components/bit-slider"><img src="previews/bit-slider.webp" width="360" alt="Sliders with give"></a>
+
+Three sliders: a big bar whose words turn light exactly where the fill reaches and that stretches a little when you pull past the end, a fine one with the value riding above the knob, and one that’s pulled to set stops as you drag.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/bit-slider.json
+```
+
+[Live page](https://isleui.vercel.app/components/bit-slider)
 
 ### Honest switch
 
