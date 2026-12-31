@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 79 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 80 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -45,7 +45,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 - [Everyday](#everyday) (9)
 - [AI](#ai) (6)
 - [Inside the app](#inside-the-app) (51)
-- [For developers](#for-developers) (6)
+- [For developers](#for-developers) (7)
 - [Marketing](#marketing) (7)
 
 ## Everyday
@@ -871,6 +871,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/docs-code.json
 ```
 
 [Live page](https://isleui.vercel.app/components/docs-code)
+
+### Honest contents
+
+<a href="https://isleui.vercel.app/components/docs-toc"><img src="previews/docs-toc.webp" width="360" alt="Honest contents"></a>
+
+A docs page whose contents tell you what’s on your screen, how much you’ve really read and how many minutes are left in each section.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/docs-toc.json
+```
+
+[Live page](https://isleui.vercel.app/components/docs-toc)
 
 ### Sign-in code email
 
