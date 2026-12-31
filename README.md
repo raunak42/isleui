@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 62 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 63 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (8)
 - [AI](#ai) (5)
-- [Inside the app](#inside-the-app) (39)
+- [Inside the app](#inside-the-app) (40)
 - [For developers](#for-developers) (5)
 - [Marketing](#marketing) (5)
 
@@ -485,6 +485,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/safe-authenticator.json
 ```
 
 [Live page](https://isleui.vercel.app/components/safe-authenticator)
+
+### Signed-in devices
+
+<a href="https://isleui.vercel.app/components/safe-devices"><img src="previews/safe-devices.webp" width="360" alt="Signed-in devices"></a>
+
+Where you’re signed in, each place shown as a small window lit with the sky there right now, so 3:42 am in Kyoto reads as night before you’ve read a word.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/safe-devices.json
+```
+
+[Live page](https://isleui.vercel.app/components/safe-devices)
 
 ### Recovery codes
 
