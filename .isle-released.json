@@ -69,6 +69,7 @@
     "state-toasts",
     "people-card",
     "tiny-cli",
-    "find-empty"
+    "find-empty",
+    "chart-layers"
   ]
 }

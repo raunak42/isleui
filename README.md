@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 69 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 70 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (8)
 - [AI](#ai) (5)
-- [Inside the app](#inside-the-app) (44)
+- [Inside the app](#inside-the-app) (45)
 - [For developers](#for-developers) (6)
 - [Marketing](#marketing) (6)
 
@@ -305,6 +305,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/bit-toggle.json
 ```
 
 [Live page](https://isleui.vercel.app/components/bit-toggle)
+
+### Layer on the floor
+
+<a href="https://isleui.vercel.app/components/chart-layers"><img src="previews/chart-layers.webp" width="360" alt="Layer on the floor"></a>
+
+A stacked area where any layer can be read on its own.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/chart-layers.json
+```
+
+[Live page](https://isleui.vercel.app/components/chart-layers)
 
 ### Honest goal ring
 
