@@ -1,0 +1,783 @@
+# Isle UI
+
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 60 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+
+## Install one
+
+You need React 19, Tailwind CSS 4 and a project set up for shadcn. If it isn't yet, run `npx shadcn@latest init` first. Then add a component by its address:
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/date-range.json
+```
+
+The files land in `components/isle`, with a working example beside them in `components/isle/examples`. The installer also adds the colors and a few utilities to your stylesheet. Dark mode follows a `dark` class or `data-theme="dark"` on `<html>`.
+
+To copy the files by hand instead:
+
+1. Put what's in `components/` into `components/isle` in your project. The files import each other with relative paths, so nothing needs changing.
+2. Install what they use: `npm install clsx lucide-react motion tailwind-merge`.
+3. Add `styles/isle.css` to your main stylesheet, after `@import "tailwindcss"`.
+
+The examples in `examples/` import from `../components/`. In your project they would sit in `components/isle/examples` and import from `../`.
+
+## Use it with your AI tool
+
+The site runs an MCP server, so your coding tool can search the components, read their code and follow the same design rules. For Claude Code:
+
+```bash
+claude mcp add --transport http isle https://isleui.vercel.app/mcp
+```
+
+For Cursor, put this in `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "isle": { "url": "https://isleui.vercel.app/mcp" }
+  }
+}
+```
+
+The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste into whatever your tool reads.
+
+## Components
+
+- [Everyday](#everyday) (8)
+- [AI](#ai) (4)
+- [Inside the app](#inside-the-app) (38)
+- [For developers](#for-developers) (5)
+- [Marketing](#marketing) (5)
+
+## Everyday
+
+### Command menu
+
+<a href="https://isleui.vercel.app/components/command-menu"><img src="previews/command-menu.webp" width="360" alt="Command menu"></a>
+
+Say what you want in one go. It asks for the rest, and tells you what Enter will do.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/command-menu.json
+```
+
+[Live page](https://isleui.vercel.app/components/command-menu)
+
+### Date range
+
+<a href="https://isleui.vercel.app/components/date-range"><img src="previews/date-range.webp" width="360" alt="Date range"></a>
+
+Type it the way you’d say it, or take hold of either end, or the middle.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/date-range.json
+```
+
+[Live page](https://isleui.vercel.app/components/date-range)
+
+### People picker
+
+<a href="https://isleui.vercel.app/components/people-picker"><img src="previews/people-picker.webp" width="360" alt="People picker"></a>
+
+Paste a list of names and it works out who’s who.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/people-picker.json
+```
+
+[Live page](https://isleui.vercel.app/components/people-picker)
+
+### Notifications
+
+<a href="https://isleui.vercel.app/components/toaster"><img src="previews/toaster.webp" width="360" alt="Notifications"></a>
+
+Point at them and every clock stops. Problems never time out.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/toaster.json
+```
+
+[Live page](https://isleui.vercel.app/components/toaster)
+
+### Action menu
+
+<a href="https://isleui.vercel.app/components/action-menu"><img src="previews/action-menu.webp" width="360" alt="Action menu"></a>
+
+Press, slide and let go in one move. Deleting asks once more, right where you are.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/action-menu.json
+```
+
+[Live page](https://isleui.vercel.app/components/action-menu)
+
+### File drop
+
+<a href="https://isleui.vercel.app/components/file-drop"><img src="previews/file-drop.webp" width="360" alt="File drop"></a>
+
+Counts what you’re holding before you let go, and says why it refuses something.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/file-drop.json
+```
+
+[Live page](https://isleui.vercel.app/components/file-drop)
+
+### Code input
+
+<a href="https://isleui.vercel.app/components/code-input"><img src="previews/code-input.webp" width="360" alt="Code input"></a>
+
+Get it wrong and your digits stay, so you can fix just one.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/code-input.json
+```
+
+[Live page](https://isleui.vercel.app/components/code-input)
+
+### Trend chart
+
+<a href="https://isleui.vercel.app/components/trend-chart"><img src="previews/trend-chart.webp" width="360" alt="Trend chart"></a>
+
+Drag across any stretch to total it and compare it with the time before.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/trend-chart.json
+```
+
+[Live page](https://isleui.vercel.app/components/trend-chart)
+
+## AI
+
+### Sentence rewrite
+
+<a href="https://isleui.vercel.app/components/chat-rewrite"><img src="previews/chat-rewrite.webp" width="360" alt="Sentence rewrite"></a>
+
+Pick any sentence in a letter and make just that one shorter, warmer or more formal.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/chat-rewrite.json
+```
+
+[Live page](https://isleui.vercel.app/components/chat-rewrite)
+
+### Ghost text
+
+<a href="https://isleui.vercel.app/components/make-ghost"><img src="previews/make-ghost.webp" width="360" alt="Ghost text"></a>
+
+Writing help that offers the next words as soft gray ghost text you take one word at a time with Tab, all at once with →, or up to any word you click, and they ink in as you take them.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/make-ghost.json
+```
+
+[Live page](https://isleui.vercel.app/components/make-ghost)
+
+### Clarifying choices
+
+<a href="https://isleui.vercel.app/components/talk-clarify"><img src="previews/talk-clarify.webp" width="360" alt="Clarifying choices"></a>
+
+When the assistant needs one answer before it can help, it asks one question and shows each answer as a choice you can see the shape of: every trip pace is a strip of colored beads across the day.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/talk-clarify.json
+```
+
+[Live page](https://isleui.vercel.app/components/talk-clarify)
+
+### Tool call cards
+
+<a href="https://isleui.vercel.app/components/talk-tools"><img src="previews/talk-tools.webp" width="360" alt="Tool call cards"></a>
+
+What a coding assistant did, as quiet cards instead of a wall of logs: each says what it did in a few words, with one dot per test and a little map of the diff at a glance.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/talk-tools.json
+```
+
+[Live page](https://isleui.vercel.app/components/talk-tools)
+
+## Inside the app
+
+### Team invite
+
+<a href="https://isleui.vercel.app/components/auth-invite"><img src="previews/auth-invite.webp" width="360" alt="Team invite"></a>
+
+One face, one workspace, one button: you know who asked and what you’re joining at a glance, and the detail is a quiet line away.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/auth-invite.json
+```
+
+[Live page](https://isleui.vercel.app/components/auth-invite)
+
+### Magic link wait
+
+<a href="https://isleui.vercel.app/components/auth-magic-link"><img src="previews/auth-magic-link.webp" width="360" alt="Magic link wait"></a>
+
+Says exactly what to search for, fixes a wrong address without starting over, and carries on by itself when the link is opened on another device.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/auth-magic-link.json
+```
+
+[Live page](https://isleui.vercel.app/components/auth-magic-link)
+
+### Honest cancel
+
+<a href="https://isleui.vercel.app/components/billing-cancel"><img src="previews/billing-cancel.webp" width="360" alt="Honest cancel"></a>
+
+Canceling, said plainly: the first line tells you when it ends, and one short timeline shows what changes on that day, what is deleted and when, and what is kept for good.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/billing-cancel.json
+```
+
+[Live page](https://isleui.vercel.app/components/billing-cancel)
+
+### Invoice desk
+
+<a href="https://isleui.vercel.app/components/billing-invoices"><img src="previews/billing-invoices.webp" width="360" alt="Invoice desk"></a>
+
+Every invoice, found by saying what you want, like “unpaid” or “march over 200”.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/billing-invoices.json
+```
+
+[Live page](https://isleui.vercel.app/components/billing-invoices)
+
+### Waiting buttons
+
+<a href="https://isleui.vercel.app/components/bit-button"><img src="previews/bit-button.webp" width="360" alt="Waiting buttons"></a>
+
+Buttons that say what they’re doing while they work, at exactly the same width, so nothing beside them moves.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/bit-button.json
+```
+
+[Live page](https://isleui.vercel.app/components/bit-button)
+
+### Copy that shows
+
+<a href="https://isleui.vercel.app/components/bit-copy"><img src="previews/bit-copy.webp" width="360" alt="Copy that shows"></a>
+
+Copy buttons for a command, a key and a link, where the text you just took lights up left to right in the selection color, so you see exactly what’s on your clipboard.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/bit-copy.json
+```
+
+[Live page](https://isleui.vercel.app/components/bit-copy)
+
+### Sliding segments
+
+<a href="https://isleui.vercel.app/components/bit-segmented"><img src="previews/bit-segmented.webp" width="360" alt="Sliding segments"></a>
+
+Segmented controls in a sowing plan, switching the week, what’s left to sow and list or board.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/bit-segmented.json
+```
+
+[Live page](https://isleui.vercel.app/components/bit-segmented)
+
+### Honest switch
+
+<a href="https://isleui.vercel.app/components/bit-toggle"><img src="previews/bit-toggle.webp" width="360" alt="Honest switch"></a>
+
+A switch you can tap, drag or flick, whose knob stretches toward where it’s going and whose color follows it across.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/bit-toggle.json
+```
+
+[Live page](https://isleui.vercel.app/components/bit-toggle)
+
+### Honest goal ring
+
+<a href="https://isleui.vercel.app/components/chart-target"><img src="previews/chart-target.webp" width="360" alt="Honest goal ring"></a>
+
+A progress ring that knows what day it is.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/chart-target.json
+```
+
+[Live page](https://isleui.vercel.app/components/chart-target)
+
+### Last week, lined up
+
+<a href="https://isleui.vercel.app/components/chart-versus"><img src="previews/chart-versus.webp" width="360" alt="Last week, lined up"></a>
+
+This week against last without doubling the bars: last week is only a notch on each bar.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/chart-versus.json
+```
+
+[Live page](https://isleui.vercel.app/components/chart-versus)
+
+### Why it moved
+
+<a href="https://isleui.vercel.app/components/data-kpi"><img src="previews/data-kpi.webp" width="360" alt="Why it moved"></a>
+
+KPI tiles that open into how far ahead of last month each number is, day by day, with the gain from each plan or channel stacked underneath and any loss hanging below zero.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/data-kpi.json
+```
+
+[Live page](https://isleui.vercel.app/components/data-kpi)
+
+### Counted filters
+
+<a href="https://isleui.vercel.app/components/find-filters"><img src="previews/find-filters.webp" width="360" alt="Counted filters"></a>
+
+Every filter says how many you’d get with what you’ve already chosen, and pointing at one previews it: what would go sinks back and the total rolls to the new number.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/find-filters.json
+```
+
+[Live page](https://isleui.vercel.app/components/find-filters)
+
+### Search that shows why
+
+<a href="https://isleui.vercel.app/components/find-why"><img src="previews/find-why.webp" width="360" alt="Search that shows why"></a>
+
+Search as you type where every result says why it’s there: the letters in the title, a line from inside the note, what a teammate said in a comment, a tag, or just the initials.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/find-why.json
+```
+
+[Live page](https://isleui.vercel.app/components/find-why)
+
+### Say when
+
+<a href="https://isleui.vercel.app/components/form-when"><img src="previews/form-when.webp" width="360" alt="Say when"></a>
+
+A date and time field you type the way you'd say it.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/form-when.json
+```
+
+[Live page](https://isleui.vercel.app/components/form-when)
+
+### One-line address
+
+<a href="https://isleui.vercel.app/components/input-address"><img src="previews/input-address.webp" width="360" alt="One-line address"></a>
+
+Type or paste the whole address on one line and each part lifts out of it into its own field, while a small map glides to the door; it asks for a flat when the building has them and notices a postcode from another town.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/input-address.json
+```
+
+[Live page](https://isleui.vercel.app/components/input-address)
+
+### Paste people
+
+<a href="https://isleui.vercel.app/components/input-people"><img src="previews/input-people.webp" width="360" alt="Paste people"></a>
+
+Paste a list from anywhere and watch the text turn into people: it reads names and emails, folds duplicates into the one already there, and asks which Sam instead of guessing.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/input-people.json
+```
+
+[Live page](https://isleui.vercel.app/components/input-people)
+
+### Pages in words
+
+<a href="https://isleui.vercel.app/components/nav-pages"><img src="previews/nav-pages.webp" width="360" alt="Pages in words"></a>
+
+Pagination for a long list that tells you where you are the way a person would, “Late November 2024, about halfway back”, over a small chart of the whole list, so you can see its busy and quiet stretches and drag straight to one.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/nav-pages.json
+```
+
+[Live page](https://isleui.vercel.app/components/nav-pages)
+
+### Setup steps
+
+<a href="https://isleui.vercel.app/components/nav-stepper"><img src="previews/nav-stepper.webp" width="360" alt="Setup steps"></a>
+
+A setup flow where every step says what it adds, and the thing you're setting up sits beside it with a labeled space for each piece.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/nav-stepper.json
+```
+
+[Live page](https://isleui.vercel.app/components/nav-stepper)
+
+### Important banner
+
+<a href="https://isleui.vercel.app/components/ping-banner"><img src="previews/ping-banner.webp" width="360" alt="Important banner"></a>
+
+An in-app banner for the one thing that matters today.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/ping-banner.json
+```
+
+[Live page](https://isleui.vercel.app/components/ping-banner)
+
+### Needs you
+
+<a href="https://isleui.vercel.app/components/ping-inbox"><img src="previews/ping-inbox.webp" width="360" alt="Needs you"></a>
+
+A notification center split into the few things that need you, each with the one button that settles it, and the news, kept in a single pile you can fan open.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/ping-inbox.json
+```
+
+[Live page](https://isleui.vercel.app/components/ping-inbox)
+
+### Appearance picker
+
+<a href="https://isleui.vercel.app/components/prefs-appearance"><img src="previews/prefs-appearance.webp" width="360" alt="Appearance picker"></a>
+
+Light, dark, calm and high contrast shown on the whole app, sitting in its own room light.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/prefs-appearance.json
+```
+
+[Live page](https://isleui.vercel.app/components/prefs-appearance)
+
+### Authenticator setup
+
+<a href="https://isleui.vercel.app/components/safe-authenticator"><img src="previews/safe-authenticator.webp" width="360" alt="Authenticator setup"></a>
+
+Two-step codes with one square to scan, six boxes for the code it gives back, and the key in groups of four for anyone who can’t scan.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/safe-authenticator.json
+```
+
+[Live page](https://isleui.vercel.app/components/safe-authenticator)
+
+### Recovery codes
+
+<a href="https://isleui.vercel.app/components/safe-recovery"><img src="previews/safe-recovery.webp" width="360" alt="Recovery codes"></a>
+
+Recovery codes on a paper slip that folds itself in half once you’ve downloaded, copied or printed it.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/safe-recovery.json
+```
+
+[Live page](https://isleui.vercel.app/components/safe-recovery)
+
+### Delete workspace
+
+<a href="https://isleui.vercel.app/components/settings-danger"><img src="previews/settings-danger.webp" width="360" alt="Delete workspace"></a>
+
+Deleting a workspace, done honestly: it lists what goes, offers a copy first, with paper copies of what can come with you peeling off the list into the download, has you trace the name over a faint guide, then gives 30 days on a ruler to change your mind.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/settings-danger.json
+```
+
+[Live page](https://isleui.vercel.app/components/settings-danger)
+
+### Account security
+
+<a href="https://isleui.vercel.app/components/settings-security"><img src="previews/settings-security.webp" width="360" alt="Account security"></a>
+
+Two-step, passkeys and signed-in devices under one plain sentence about what a stranger would need to get in, drawn beside it as panes of glass: setting up two-step frosts a second pane into place, and pointing at “Turn off” lifts it away before you commit.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/settings-security.json
+```
+
+[Live page](https://isleui.vercel.app/components/settings-security)
+
+### Team and roles
+
+<a href="https://isleui.vercel.app/components/settings-team"><img src="previews/settings-team.webp" width="360" alt="Team and roles"></a>
+
+Paste a whole list of addresses: it sorts out repeats, people already here and slips in your own team’s domain, and each new person flies up from their chip into a seat on the bench, taking the free one first, then new seats that show what they add to the bill.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/settings-team.json
+```
+
+[Live page](https://isleui.vercel.app/components/settings-team)
+
+### Path breadcrumb
+
+<a href="https://isleui.vercel.app/components/shell-breadcrumb"><img src="previews/shell-breadcrumb.webp" width="360" alt="Path breadcrumb"></a>
+
+Press the path and slide: it opens into a line of folders, the page shows each level as you pass it, and letting go takes you there.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/shell-breadcrumb.json
+```
+
+[Live page](https://isleui.vercel.app/components/shell-breadcrumb)
+
+### App sidebar
+
+<a href="https://isleui.vercel.app/components/shell-sidebar"><img src="previews/shell-sidebar.webp" width="360" alt="App sidebar"></a>
+
+Collapse it and every count slides along the closing edge to land on its icon.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/shell-sidebar.json
+```
+
+[Live page](https://isleui.vercel.app/components/shell-sidebar)
+
+### Sealed bag
+
+<a href="https://isleui.vercel.app/components/shop-bag"><img src="previews/shop-bag.webp" width="360" alt="Sealed bag"></a>
+
+A bag with the real total, tax for your ZIP and shipping included, before checkout.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/shop-bag.json
+```
+
+[Live page](https://isleui.vercel.app/components/shop-bag)
+
+### Kept checkout
+
+<a href="https://isleui.vercel.app/components/shop-checkout"><img src="previews/shop-checkout.webp" width="360" alt="Kept checkout"></a>
+
+Checkout in one calm column that keeps what you type on the device, so a reload or a declined card never empties it, and never keeps the card.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/shop-checkout.json
+```
+
+[Live page](https://isleui.vercel.app/components/shop-checkout)
+
+### Lily checklist
+
+<a href="https://isleui.vercel.app/components/start-checklist"><img src="previews/start-checklist.webp" width="360" alt="Lily checklist"></a>
+
+A setup list that already knows what you did at sign-up or in another tab: each step you finish lifts off as a petal and opens on a water lily, and the last one turns the flower once and lets a few petals drift.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/start-checklist.json
+```
+
+[Live page](https://isleui.vercel.app/components/start-checklist)
+
+### Ghost list
+
+<a href="https://isleui.vercel.app/components/start-empty-list"><img src="previews/start-empty-list.webp" width="360" alt="Ghost list"></a>
+
+An empty list that shows misty examples of what will be there, fainter the deeper they go, and the first one is where you type: write a project the way you’d say it, and @names and dates hop out of the sentence into their places.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/start-empty-list.json
+```
+
+[Live page](https://isleui.vercel.app/components/start-empty-list)
+
+### Import, stopped
+
+<a href="https://isleui.vercel.app/components/state-error"><img src="previews/state-error.webp" width="360" alt="Import, stopped"></a>
+
+An import that slows to a stop on the one bad row instead of failing the whole file, says what’s wrong in plain words, lets you fix the cell right there, offers to fix the others like it the same way, and carries on from exactly where it stopped.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/state-error.json
+```
+
+[Live page](https://isleui.vercel.app/components/state-error)
+
+### Exact skeleton
+
+<a href="https://isleui.vercel.app/components/state-skeleton"><img src="previews/state-skeleton.webp" width="360" alt="Exact skeleton"></a>
+
+A playlist drawn exactly as it will look before any of it arrives, under one light that sweeps the whole card: each part fills in as its own data lands, the cover sharpens in its square, the first song’s sound rises out of a quiet murmur, and nothing moves a pixel.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/state-skeleton.json
+```
+
+[Live page](https://isleui.vercel.app/components/state-skeleton)
+
+### Review summary
+
+<a href="https://isleui.vercel.app/components/store-reviews"><img src="previews/store-reviews.webp" width="360" alt="Review summary"></a>
+
+Reviews boiled down to the few things people actually say, each with a count, and the quotes behind every point with the exact words highlighted, so the summary can be checked.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/store-reviews.json
+```
+
+[Live page](https://isleui.vercel.app/components/store-reviews)
+
+### Inline editing
+
+<a href="https://isleui.vercel.app/components/table-edit"><img src="previews/table-edit.webp" width="360" alt="Inline editing"></a>
+
+A spreadsheet-like table where each cell saves on its own, with a soft wash while it saves and a quiet tick when it lands, a clear retry when a save fails, and ⌘Z to step back through every change.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/table-edit.json
+```
+
+[Live page](https://isleui.vercel.app/components/table-edit)
+
+### Sentence filter
+
+<a href="https://isleui.vercel.app/components/table-filter"><img src="previews/table-filter.webp" width="360" alt="Sentence filter"></a>
+
+Filters that read as a plain sentence, where every underlined word opens a choice showing how many rows each option leaves, and when nothing matches it names the part of the sentence that is in the way.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/table-filter.json
+```
+
+[Live page](https://isleui.vercel.app/components/table-filter)
+
+### Mentions and tasks
+
+<a href="https://isleui.vercel.app/components/team-mentions"><img src="previews/team-mentions.webp" width="360" alt="Mentions and tasks"></a>
+
+While you write a note, one line under it says who will be told.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/team-mentions.json
+```
+
+[Live page](https://isleui.vercel.app/components/team-mentions)
+
+## For developers
+
+### Foldable callouts
+
+<a href="https://isleui.vercel.app/components/docs-callouts"><img src="previews/docs-callouts.webp" width="360" alt="Foldable callouts"></a>
+
+Notes, tips and warnings told apart by word, icon and color together, so they still read right in grayscale or to a screen reader.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/docs-callouts.json
+```
+
+[Live page](https://isleui.vercel.app/components/docs-callouts)
+
+### Explained sample
+
+<a href="https://isleui.vercel.app/components/docs-code"><img src="previews/docs-code.webp" width="360" alt="Explained sample"></a>
+
+A code sample that explains itself a step at a time: point at a step and its lines light up while the rest steps back.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/docs-code.json
+```
+
+[Live page](https://isleui.vercel.app/components/docs-code)
+
+### Sign-in code email
+
+<a href="https://isleui.vercel.app/components/mail-code"><img src="previews/mail-code.webp" width="360" alt="Sign-in code email"></a>
+
+A sign-in code email you can use without opening: the code leads the subject, so the phone banner already shows it, and it says where the request came from.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/mail-code.json
+```
+
+[Live page](https://isleui.vercel.app/components/mail-code)
+
+### Welcome email
+
+<a href="https://isleui.vercel.app/components/mail-welcome"><img src="previews/mail-welcome.webp" width="360" alt="Welcome email"></a>
+
+A welcome email where the first win happens in the inbox: replying with anything makes their first note, and it shows the reply turning into one.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/mail-welcome.json
+```
+
+[Live page](https://isleui.vercel.app/components/mail-welcome)
+
+### Install block
+
+<a href="https://isleui.vercel.app/components/ops-install"><img src="previews/ops-install.webp" width="360" alt="Install block"></a>
+
+Package-manager tabs where the words two commands share glide into place and only the differences change.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/ops-install.json
+```
+
+[Live page](https://isleui.vercel.app/components/ops-install)
+
+## Marketing
+
+### Gathering header
+
+<a href="https://isleui.vercel.app/components/edge-header"><img src="previews/edge-header.webp" width="360" alt="Gathering header"></a>
+
+A site header that draws in from the edges into a floating glass island as you scroll, following your finger rather than snapping at a threshold.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/edge-header.json
+```
+
+[Live page](https://isleui.vercel.app/components/edge-header)
+
+### Yearly switch
+
+<a href="https://isleui.vercel.app/components/pricing-yearly"><img src="previews/pricing-yearly.webp" width="360" alt="Yearly switch"></a>
+
+Each plan shows its year as twelve soft payments; switch to yearly and they fuse into one, and the part you no longer pay breaks off, drops and opens into the money you keep.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/pricing-yearly.json
+```
+
+[Live page](https://isleui.vercel.app/components/pricing-yearly)
+
+### Honest compare
+
+<a href="https://isleui.vercel.app/components/proof-compare"><img src="previews/proof-compare.webp" width="360" alt="Honest compare"></a>
+
+A comparison that's on your side: pick what matters and your rows rise to the top, a soft light settles on whichever choice fits best and one sentence says so, even when the answer is the other one.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/proof-compare.json
+```
+
+[Live page](https://isleui.vercel.app/components/proof-compare)
+
+### Integrations, plainly
+
+<a href="https://isleui.vercel.app/components/proof-integrations"><img src="previews/proof-integrations.webp" width="360" alt="Integrations, plainly"></a>
+
+A calm integrations section: eight tools in an even grid, and for the one you pick, light running along a channel in each direction data actually moves, a closed lane where it doesn't, and what it can read and never gets.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/proof-integrations.json
+```
+
+[Live page](https://isleui.vercel.app/components/proof-integrations)
+
+### Proof FAQ
+
+<a href="https://isleui.vercel.app/components/section-faq"><img src="previews/section-faq.webp" width="360" alt="Proof FAQ"></a>
+
+An FAQ where answers show the real thing instead of a paragraph: flip a privacy switch and see what your partner sees, cancel and undo, watch where the money goes, download an actual export.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/section-faq.json
+```
+
+[Live page](https://isleui.vercel.app/components/section-faq)
+
+## License
+
+The code in this repo is MIT licensed. See [LICENSE](LICENSE). The paid components aren't in this repo and have their own license: https://isleui.vercel.app/license.
