@@ -93,6 +93,7 @@
     "chart-grid",
     "form-survey",
     "part-contact",
-    "start-empty-chart"
+    "start-empty-chart",
+    "ping-prefs"
   ]
 }
