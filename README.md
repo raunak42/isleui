@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 99 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 100 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (9)
 - [AI](#ai) (7)
-- [Inside the app](#inside-the-app) (64)
+- [Inside the app](#inside-the-app) (65)
 - [For developers](#for-developers) (10)
 - [Marketing](#marketing) (9)
 
@@ -1001,6 +1001,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/table-filter.json
 ```
 
 [Live page](https://isleui.vercel.app/components/table-filter)
+
+### Activity feed
+
+<a href="https://isleui.vercel.app/components/team-activity"><img src="previews/team-activity.webp" width="360" alt="Activity feed"></a>
+
+Reads what everyone did while you were away as one sentence, piles one person’s repeated changes into a single line, and leaves out the ones that were changed and put back.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/team-activity.json
+```
+
+[Live page](https://isleui.vercel.app/components/team-activity)
 
 ### Mentions and tasks
 

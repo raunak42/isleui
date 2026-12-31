@@ -99,6 +99,7 @@
     "media-video",
     "store-returns",
     "mail-weekly",
-    "state-offline"
+    "state-offline",
+    "team-activity"
   ]
 }
