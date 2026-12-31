@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 90 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 91 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (9)
 - [AI](#ai) (7)
-- [Inside the app](#inside-the-app) (58)
+- [Inside the app](#inside-the-app) (59)
 - [For developers](#for-developers) (8)
 - [Marketing](#marketing) (8)
 
@@ -461,6 +461,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/find-why.json
 ```
 
 [Live page](https://isleui.vercel.app/components/find-why)
+
+### Kind survey
+
+<a href="https://isleui.vercel.app/components/form-survey"><img src="previews/form-survey.webp" width="360" alt="Kind survey"></a>
+
+Three short questions, then a thank-you that tells the truth: your answers fold into a note that lands with the person who reads them, and you see who they go to next and whether anyone will write back.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/form-survey.json
+```
+
+[Live page](https://isleui.vercel.app/components/form-survey)
 
 ### Say when
 
