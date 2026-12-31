@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 60 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 61 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (8)
 - [AI](#ai) (4)
-- [Inside the app](#inside-the-app) (38)
+- [Inside the app](#inside-the-app) (39)
 - [For developers](#for-developers) (5)
 - [Marketing](#marketing) (5)
 
@@ -413,6 +413,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/nav-stepper.json
 ```
 
 [Live page](https://isleui.vercel.app/components/nav-stepper)
+
+### Water tabs
+
+<a href="https://isleui.vercel.app/components/nav-tabs"><img src="previews/nav-tabs.webp" width="360" alt="Water tabs"></a>
+
+The tab marker is a small glass of water.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/nav-tabs.json
+```
+
+[Live page](https://isleui.vercel.app/components/nav-tabs)
 
 ### Important banner
 
