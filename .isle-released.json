@@ -68,6 +68,7 @@
     "edge-announce",
     "state-toasts",
     "people-card",
-    "tiny-cli"
+    "tiny-cli",
+    "find-empty"
   ]
 }
