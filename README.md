@@ -1,6 +1,6 @@
 # Isle UI
 
-Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 75 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
+Isle UI is a library of React components for the screens most apps need, from menus and sign-in to settings, billing, AI chat and developer tools. They're written for React 19 and Tailwind CSS 4 and install through the shadcn registry, so the code is copied into your project and is yours to change. This repo holds 76 of them, free under the MIT license, and more are added regularly. The rest of the library is paid and lives at https://isleui.vercel.app.
 
 ## Install one
 
@@ -44,7 +44,7 @@ The rules are also in [docs/design-rules.md](docs/design-rules.md), to paste int
 
 - [Everyday](#everyday) (9)
 - [AI](#ai) (5)
-- [Inside the app](#inside-the-app) (48)
+- [Inside the app](#inside-the-app) (49)
 - [For developers](#for-developers) (6)
 - [Marketing](#marketing) (7)
 
@@ -761,6 +761,18 @@ npx shadcn@latest add https://isleui.vercel.app/r/store-reviews.json
 ```
 
 [Live page](https://isleui.vercel.app/components/store-reviews)
+
+### Table to cards
+
+<a href="https://isleui.vercel.app/components/table-cards"><img src="previews/table-cards.webp" width="360" alt="Table to cards"></a>
+
+A table that follows its own width rather than the screen's, folding columns into a second line and then into cards with every field still there, and it keeps your sort and your place in the list as it changes.
+
+```bash
+npx shadcn@latest add https://isleui.vercel.app/r/table-cards.json
+```
+
+[Live page](https://isleui.vercel.app/components/table-cards)
 
 ### Inline editing
 
