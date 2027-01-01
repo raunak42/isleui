@@ -242,7 +242,7 @@ export function ShellSidebar({ workspaces, workspace, onWorkspace, active, onAct
                 </AnimatePresence>
               </span>
               <motion.span style={{ opacity: words }} className="min-w-0 flex-1">
-                <Swap id={ws.id}>
+                <Swap id={ws.id} className="grid-cols-[minmax(0,1fr)] [&>span]:max-w-full [&>span]:min-w-0">
                   <span className="block truncate text-[14px] leading-5 font-semibold tracking-[-0.01em]">{ws.name}</span>
                   {ws.note && <span className="block truncate text-[12px] leading-4 text-ink-3">{ws.note}</span>}
                 </Swap>

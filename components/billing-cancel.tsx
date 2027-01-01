@@ -30,8 +30,10 @@ export type Thing = {
 type Mode = 'cancel' | 'pause'
 type Props = {
   plan: string
-  /** Cents a month. */
+  /** Cents a month, or a year with `per`. */
   price: number
+  /** */
+  per?: 'month' | 'year'
   today: number
   /** The day it's paid up to, which is when anything starts to change. */
   paidTo: number
@@ -52,7 +54,7 @@ type Props = {
  * what changes on which day, and what is kept for good. Pausing is offered once, quietly, and switching to it
  * reshapes the same timeline in place. One button, and it can be taken back until the day.
  */
-export function BillingCancel({ plan, price, today, paidTo, grace, things, reasons = [], onPause, onCancel, onUndo, onReason }: Props) {
+export function BillingCancel({ plan, price, per = 'month', today, paidTo, grace, things, reasons = [], onPause, onCancel, onUndo, onReason }: Props) {
   const still = useStill()
   const [mode, setMode] = useState<Mode>('cancel')
   const [months, setMonths] = useState(2)
@@ -66,7 +68,7 @@ export function BillingCancel({ plan, price, today, paidTo, grace, things, reaso
   const gone = paidTo + grace
   const left = paidTo - today
   const fill = (s: string) => s.replaceAll('{end}', show(paidTo)).replaceAll('{gone}', show(gone)).replaceAll('{back}', show(back)).replaceAll('{price}', money(price))
-  const at = (stop: Stop) => things.flatMap((t) => t[mode].filter(([s]) => s === stop).map(([, text]) => ({ key: `${t.id}-${stop}`, icon: t.icon, text: fill(text ?? t.name) })))
+  const at = (stop: Stop, m: Mode = mode) => things.flatMap((t) => t[m].filter(([s]) => s === stop).map(([, text]) => ({ key: `${t.id}-${stop}`, icon: t.icon, text: fill(text ?? t.name) })))
   const kept = things.filter((t) => t[mode].some(([s]) => s === 'kept'))
   const lock = !!done || busy
 
@@ -74,7 +76,7 @@ export function BillingCancel({ plan, price, today, paidTo, grace, things, reaso
     if (lock) return
     setMode(m); setMonths(n); setFail('')
     const to = addMonths(paidTo, n)
-    say(m === 'pause' ? `If you pause, ${plan} sleeps from ${show(paidTo)} until ${show(to)}. Nothing is charged and nothing is deleted.` : `If you cancel, ${plan} ends on ${show(paidTo)}. Projects stay readable until ${show(gone)}, then they're deleted.`)
+    say(m === 'pause' ? `If you pause, ${plan} sleeps from ${show(paidTo)} until ${show(to)}. Nothing is charged and nothing is deleted.` : `If you cancel, ${plan} ends on ${show(paidTo)}. ${at('gone', m).length ? `On ${show(gone)}: ${at('gone', m).map((x) => x.text).join(', ')}.` : ''}`)
   }
   const go = async () => {
     if (lock) return
@@ -122,7 +124,7 @@ export function BillingCancel({ plan, price, today, paidTo, grace, things, reaso
       <Grow className="@container w-full max-w-[620px] rounded-2xl bg-surface shadow-1">
         <section aria-label={`Cancel ${plan}`}>
           <header className="px-7 pt-7 @max-[520px]:px-5 @max-[520px]:pt-6">
-            <p className="nums text-[13px] text-ink-3">{plan} · {money(price)} a month · paid until {show(paidTo)}</p>
+            <p className="nums text-[13px] text-ink-3">{plan} · {money(price)} a {per} · paid until {show(paidTo)}</p>
             <h3 className="nums mt-2 flex items-center gap-2.5 text-[26px] leading-[34px] font-semibold tracking-[-0.022em] text-balance @max-[420px]:text-[22px] @max-[420px]:leading-[30px]">
               <AnimatePresence initial={false}>
                 {done && (
@@ -142,9 +144,9 @@ export function BillingCancel({ plan, price, today, paidTo, grace, things, reaso
               <Day dot="end" rail={mode === 'cancel' ? 'fade' : 'sleep'} date={show(paidTo)} note={mode === 'cancel' ? `${plan} ends` : `${plan} sleeps`} still={still}>
                 <AnimatePresence initial={false} mode="popLayout">{at('end').map((l) => line(l.key, l.icon, l.text))}</AnimatePresence>
               </Day>
-              <Day dot={third} date={show(mode === 'cancel' ? gone : back)} note={later} still={still}>
+              {(mode === 'pause' || at('gone').length > 0) && <Day dot={third} date={show(mode === 'cancel' ? gone : back)} note={later} still={still}>
                 <AnimatePresence initial={false} mode="popLayout">{at(third).map((l) => line(l.key, l.icon, l.text))}</AnimatePresence>
-              </Day>
+              </Day>}
               {kept.length > 0 && (
                 <Day dot="kept" date={mode === 'cancel' ? 'Kept for good' : 'Untouched'} note={list(kept.map((t, i) => (i ? t.name.replace(/^Your/, 'your') : t.name)))} plain still={still} />
               )}

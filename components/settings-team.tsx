@@ -37,6 +37,9 @@ type Props = {
   /** Return why it couldn’t, or nothing. */
   invite?: (emails: string[], role: string) => Promise<string | void>
   changeRole?: (id: string, role: string) => Promise<string | void>
+  /** */
+  cancelInvite?: (email: string) => Promise<string | void>
+  onRemove?: (member: Member) => void
 }
 type Chip = { email: string; state: 'new' | 'member' | 'invited' | 'typo' | 'bad'; fix?: string }
 
@@ -50,7 +53,7 @@ const nameOf = (e: string) => e.slice(0, e.indexOf('@')).split(/[._-]+/).filter(
  * Who’s in, what each role can actually do, and what changes when you move someone.
  * Paste a whole list of addresses and it sorts them: new, already here, already invited, or probably a typo.
  */
-export function SettingsTeam({ team, abilities, roles, members: start, invites: sent = [], seat, sideEffects, invite, changeRole }: Props) {
+export function SettingsTeam({ team, abilities, roles, members: start, invites: sent = [], seat, sideEffects, invite, changeRole, cancelInvite, onRemove }: Props) {
   const [members, setMembers] = useState(start)
   const [invites, setInvites] = useState(sent)
   const [chips, setChips] = useState<Chip[]>([])
@@ -212,6 +215,7 @@ export function SettingsTeam({ team, abilities, roles, members: start, invites: 
                       onChange={(to) => setMoving(to === m.role ? null : { id: m.id, to })}
                       quiet
                     />
+                    {onRemove && !last && !m.you && <button type="button" aria-label={`Remove ${m.name}`} title={`Remove ${m.name}`} onClick={() => onRemove(m)} className="press hit -mr-1.5 grid size-7 shrink-0 place-items-center rounded-md text-ink-3 hover:bg-hover hover:text-ink"><X className="size-3.5" strokeWidth={2.25} /></button>}
                   </div>
                   <AnimatePresence initial={false}>
                     {asking && (
@@ -245,7 +249,7 @@ export function SettingsTeam({ team, abilities, roles, members: start, invites: 
                         <p className="truncate">{v.email}</p>
                         <p className="text-[13px] text-ink-2">{roleOf(v.role).label} · {v.sent === 'Just now' ? 'sent just now' : `sent ${v.sent.toLowerCase()}`}</p>
                       </div>
-                      <Button size="sm" variant="ghost" className="-mr-2" aria-label={`Cancel the invite to ${v.email}`} onClick={() => { setInvites((all) => all.filter((x) => x !== v)); say(`Invite to ${v.email} canceled`) }}>Cancel</Button>
+                      <Button size="sm" variant="ghost" className="-mr-2" aria-label={`Cancel the invite to ${v.email}`} onClick={async () => { const no = await (cancelInvite?.(v.email) ?? Promise.resolve()).catch(() => 'We couldn’t cancel it. Try again.'); if (no) { setNote(no); say(no); return } setInvites((all) => all.filter((x) => x !== v)); setSpare((s) => s + 1); say(`Invite to ${v.email} canceled`) }}>Cancel</Button>
                     </div>
                   </motion.li>
                 ))}

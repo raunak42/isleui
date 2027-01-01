@@ -36,6 +36,8 @@ type Props = {
   cycle?: Cycle
   /** The day a plan bought now would renew from. Defaults to today. */
   today?: Date
+  /** The line under the plans, for people who already have one: the usual line counts from today. */
+  terms?: (cycle: Cycle) => string
   onChoose?: (plan: string, cycle: Cycle) => void
 }
 
@@ -49,7 +51,7 @@ const PAY = "[--pay:oklch(0.93_0.03_238)] [--pay-hi:oklch(1_0_0/0.55)] [--pay-ed
  * what a year costs either way, what lands on your card, and when. Switch to yearly and the twelve payments fuse
  * into one, and the part you'd no longer pay breaks off, drops and opens into the money you keep.
  */
-export function PricingYearly({ title, line, plans, cycle: initial = 'monthly', today, onChoose }: Props) {
+export function PricingYearly({ title, line, plans, cycle: initial = 'monthly', today, terms, onChoose }: Props) {
   const [cycle, setCycle] = useState<Cycle>(initial)
   const [say, region] = useAnnouncer()
   const most = Math.max(0, ...plans.map((p) => p.monthly * 12 - p.yearly))
@@ -114,7 +116,7 @@ export function PricingYearly({ title, line, plans, cycle: initial = 'monthly', 
         <p className="mx-auto mt-8 max-w-[62ch] text-center text-[13px] leading-5 text-balance text-ink-3">
           Prices in US dollars, before tax.{' '}
           <Swap id={cycle} align="center" className="inline-grid text-balance">
-            {cycle === 'yearly' ? `Yearly plans renew on ${renews}. We email you a week before.` : `Monthly plans renew on the ${nth} of each month. Stop any time.`}
+            {terms ? terms(cycle) : cycle === 'yearly' ? `Yearly plans renew on ${renews}. We email you a week before.` : `Monthly plans renew on the ${nth} of each month. Stop any time.`}
           </Swap>
         </p>
         {region}
@@ -174,7 +176,7 @@ function Card({ plan, cycle, onYearly, onChoose }: { plan: YearlyPlan; cycle: Cy
     <li className={cn('relative flex flex-col rounded-[20px] bg-surface p-6 max-sm:p-5', plan.best ? 'shadow-2' : 'shadow-1')}>
       <div className="flex h-6 items-center justify-between gap-3">
         <h3 className="text-[15px] font-semibold">{plan.name}</h3>
-        {plan.best && <span className="rounded-full bg-sunken px-2.5 py-[3px] text-[12px] leading-4 font-medium whitespace-nowrap text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]">Most people pick this</span>}
+        {plan.best && <span className="rounded-full bg-sunken px-2.5 py-[3px] text-[12px] leading-4 font-medium whitespace-nowrap text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]">Our pick</span>}
       </div>
       <p className="mt-0.5 min-h-10 text-[13.5px] text-pretty text-ink-2 max-lg:min-h-0">{plan.blurb}</p>
 

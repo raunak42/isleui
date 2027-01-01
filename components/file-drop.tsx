@@ -20,6 +20,8 @@ type Props = {
   upload: (file: File, onProgress: (share: number) => void, signal: AbortSignal) => Promise<void>
   accept?: string[]
   maxBytes?: number
+  /** What it takes, in words. */
+  kinds?: string
   /** Lets a demo hand over files without a file window. */
   sample?: () => File[]
 }
@@ -28,7 +30,7 @@ const size = (b: number) => (b < 1000 ? `${b} B` : b < 1e6 ? `${Math.round(b / 1
 const middle = (name: string) => { const dot = name.lastIndexOf('.'); return dot > 0 ? [name.slice(0, dot), name.slice(dot)] : [name, ''] }
 
 /** Tells you how many files you're holding, and what's wrong with the ones it can't take. */
-export function FileDrop({ label, upload, accept = [], maxBytes = Infinity, sample }: Props) {
+export function FileDrop({ label, upload, accept = [], maxBytes = Infinity, kinds = 'Photos and PDFs', sample }: Props) {
   const [rows, setRows] = useState<Row[]>([])
   const [over, setOver] = useState<{ n: number; bad: number } | null>(null)
   const [refused, setRefused] = useState<string[]>([])
@@ -145,7 +147,7 @@ export function FileDrop({ label, upload, accept = [], maxBytes = Infinity, samp
           </span>
           <span className="min-w-0">
             <span className="block font-medium">{over ? (over.n ? `Drop to add ${plural(over.n - over.bad, 'file')}` : 'Drop to add') : 'Drop files, paste, or choose'}</span>
-            <span id={`${id}-rules`} className="block text-[13px] text-ink-2">{over?.bad ? `${plural(over.bad, 'file')} will be left out` : `Photos and PDFs${maxBytes < Infinity ? ` up to ${size(maxBytes)}` : ''}`}</span>
+            <span id={`${id}-rules`} className="block text-[13px] text-ink-2">{over?.bad ? `${plural(over.bad, 'file')} will be left out` : `${kinds}${maxBytes < Infinity ? ` up to ${size(maxBytes)}` : ''}`}</span>
           </span>
         </button>
         <input ref={input} type="file" multiple hidden accept={accept.join(',')} onChange={(e) => { add([...(e.target.files ?? [])]); e.target.value = '' }} />

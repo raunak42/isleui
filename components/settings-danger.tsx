@@ -28,10 +28,14 @@ export type Loss = {
 type Props = {
   /** What they type to confirm. */
   name: string
+  /** What’s being deleted, as it reads in a button. */
+  noun?: string
   losses: Loss[]
   /** Today, as a day number from `@/lib/dates`. */
   today: number
   graceDays?: number
+  /** It's closed already, so open on the countdown. `graceDays` is then how many are left. */
+  closed?: boolean
   /** Makes the copy, telling you how far along it is from 0 to 1. Return the file, or why it failed. */
   makeCopy: (progress: (p: number) => void) => Promise<{ file: string; size: string } | string>
   /** Return why it couldn’t, or nothing. */
@@ -45,8 +49,8 @@ type Stage = 'open' | 'closing' | 'gone'
  * Deleting a whole workspace, done the honest way: it lists what goes, offers a copy first and marks what the copy keeps,
  * asks you to trace the name over itself, then gives you a month to change your mind.
  */
-export function SettingsDanger({ name, losses, today, graceDays = 30, makeCopy, onDelete, onRestore, onDeleteNow }: Props) {
-  const [stage, setStage] = useState<Stage>('open')
+export function SettingsDanger({ name, noun = 'workspace', losses, today, graceDays = 30, closed = false, makeCopy, onDelete, onRestore, onDeleteNow }: Props) {
+  const [stage, setStage] = useState<Stage>(closed ? 'closing' : 'open')
   const [copy, setCopy] = useState<{ file: string; size: string } | null>(null)
   const [copying, setCopying] = useState(false)
   const [typed, setTyped] = useState('')
@@ -199,7 +203,7 @@ export function SettingsDanger({ name, losses, today, graceDays = 30, makeCopy, 
                     onClick={remove}
                     className={cn('shrink-0 bg-bad text-surface hover:bg-bad/90', !match && 'opacity-45 hover:bg-bad')}
                   >
-                    <Swap id={busy ? 'b' : 'd'} align="center">{busy ? 'Closing' : 'Delete workspace'}</Swap>
+                    <Swap id={busy ? 'b' : 'd'} align="center">{busy ? 'Closing' : `Delete ${noun}`}</Swap>
                   </Button>
                 </div>
               </div>
@@ -230,7 +234,7 @@ export function SettingsDanger({ name, losses, today, graceDays = 30, makeCopy, 
                 )}
               </AnimatePresence>
               <div className="mt-5 flex items-center justify-between gap-3">
-                <Button variant="solid" onClick={restore}><RotateCcw className="size-3.5" strokeWidth={2.25} aria-hidden /><Swap id={busy && !sure ? 'b' : 'r'} align="center">{busy && !sure ? 'Bringing it back' : 'Keep the workspace'}</Swap></Button>
+                <Button variant="solid" onClick={restore}><RotateCcw className="size-3.5" strokeWidth={2.25} aria-hidden /><Swap id={busy && !sure ? 'b' : 'r'} align="center">{busy && !sure ? 'Bringing it back' : `Keep the ${noun}`}</Swap></Button>
                 {onDeleteNow && !sure && <Button size="sm" variant="ghost" className="-mr-2 text-ink-3 hover:text-bad" onClick={() => setSure(true)}>Delete now instead</Button>}
               </div>
             </div>

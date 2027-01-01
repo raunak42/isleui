@@ -30,6 +30,8 @@ export type Session = {
 type Props = {
   sessions: Session[]
   account?: string
+  /** What getting back in takes, for apps without passwords. */
+  again?: string
   /** Return why it couldn’t sign out, or nothing. */
   signOut: (ids: string[]) => Promise<string | undefined>
   /** Pin the clock, for demos and tests. Left out, it follows the real time. */
@@ -56,7 +58,7 @@ const timeIn = (zone: string, now: Date) => {
  * Toronto” reads at a glance as night and makes you ask whether that was you. Signing out turns that window’s
  * light off before the row folds away; signing out of everything else turns them off one after another.
  */
-export function SafeDevices({ sessions, account, signOut, now: pinned }: Props) {
+export function SafeDevices({ sessions, account, signOut, now: pinned, again = 'Anyone using it would need your password again.' }: Props) {
   const [gone, setGone] = useState<Set<string>>(new Set())
   const [dark, setDark] = useState<Set<string>>(new Set())
   const [busy, setBusy] = useState(false)
@@ -156,7 +158,7 @@ export function SafeDevices({ sessions, account, signOut, now: pinned }: Props) 
             })}
           </AnimatePresence>
         </ul>
-        <p className="px-4 pt-3.5 pb-2 text-[12.5px] text-ink-3 sm:px-5">Signing out closes the session there. Anyone using it would need your password again.</p>
+        <p className="px-4 pt-3.5 pb-2 text-[12.5px] text-ink-3 sm:px-5">Signing out closes the session there. {again}</p>
       </section>
       {region}
     </Kit>
