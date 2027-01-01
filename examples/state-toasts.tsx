@@ -20,11 +20,12 @@ const requests: Request[] = [
 
 export const Demo = () => {
   const [round, setRound] = useState(0)
+  const [gone, setGone] = useState<string[]>([])
   return (
     <Kit>
       <div className="flex w-full flex-col items-center gap-3">
-        <StateToasts key={round} title="Requests" requests={requests} pocketed={[{ id: 'r7', how: 'archived' }, { id: 'r6', how: 'archived' }, { id: 'r5', how: 'archived' }]} life={9000} />
-        <Button data-reset size="sm" variant="ghost" onClick={() => setRound((r) => r + 1)}>Start over</Button>
+        <StateToasts key={round} title="Requests" requests={requests.filter((r) => !gone.includes(r.id))} onCommit={(all) => setGone((g) => [...g, ...all.map((s) => s.id)])} pocketed={[{ id: 'r7', how: 'archived' }, { id: 'r6', how: 'archived' }, { id: 'r5', how: 'archived' }]} life={9000} />
+        <Button data-reset size="sm" variant="ghost" onClick={() => { setGone([]); setRound((r) => r + 1) }}>Start over</Button>
       </div>
     </Kit>
   )

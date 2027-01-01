@@ -170,11 +170,11 @@ export function ChartVersus({ title, rows, now, before, format }: Props) {
                     animate={{ left: `${g.notch}%`, opacity: view === 'change' ? 0 : 1 }}
                     transition={{ left: move, opacity: { duration: 0.12, delay: view === 'change' ? 0.2 : 0 } }}
                   />
-                  {/* The value rides the end of its bar: outside the tip, or before the start when the bar grows left. */}
+                  {/* The value rides the end of its bar: outside the tip and past the notch, or before the start when the bar grows left. */}
                   <motion.span
                     className="absolute inset-y-0 w-0"
                     initial={false}
-                    animate={{ left: `${view === 'change' && !up ? g.left : g.left + g.width}%` }}
+                    animate={{ left: `${view === 'change' ? (up ? g.left + g.width : g.left) : Math.max(g.width, g.notch)}%` }}
                     transition={move}
                   >
                     <span className={cn('nums absolute top-1/2 -translate-y-1/2 text-[13px] font-medium whitespace-nowrap', view === 'change' && !up ? 'right-2' : 'left-2')}>
